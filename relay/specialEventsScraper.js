@@ -13,12 +13,20 @@ const NON_ROAD_COURSE_PATTERN = /NASCAR|Sprint Car|Dirt|Midget|Late Model|Off-Ro
 const EXCLUDED_EVENT_NAMES = ['Dale Jr Charity Event', 'SCCA Runoffs', 'SFL Mountain Showdown'];
 const INCLUDED_OVAL_EVENT_NAMES = ['Daytona 500', 'INDY 500'];
 
+// Events whose news post title doesn't share the listing page's name (e.g.
+// "8 Hours of Indianapolis" is posted as "iRacing Indy 8 Hour"). Keyed by
+// lowercase event name; value is the lowercase phrase to look for in the
+// post title in place of the derived keyword.
+const NEWS_KEYWORD_ALIASES = {
+    '8 hours of indianapolis': 'indy 8 hour',
+};
+
 // Finds the correct post for the event
 function matchNewsPost(eventName, newsIndex) {
     // Every news post title is "THIS WEEK: iRacing X | Special Event", so a
     // leading "iRacing"/"THE"/etc on the event name would produce a keyword
     // generic enough to match literally every post — strip those first.
-    const keyword = eventName
+    const keyword = NEWS_KEYWORD_ALIASES[eventName.toLowerCase()] ?? eventName
         .toLowerCase()
         .replace(/^(the|a|an)\s+/i, '')
         .replace(/^iracing\s+/i, '')
