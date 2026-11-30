@@ -69,12 +69,12 @@ function extractTimeslots($) {
     return slots;
 }
 
-// Parses the "CARS AND CLASSES COMPETING" heading into a flat list of car
+// Parses the "CARS AND CLASSES COMPETING" / "CARS COMPETING: X Class" heading into a flat list of car
 // names (spanning every class listed) — same shape as race_series.car_classes
 // already stores for the regular schedule, so downstream class-derivation
 // logic doesn't need a special case for special events.
 function extractCarNames($) {
-    const heading = $('h3').filter((_, el) => /CARS AND CLASSES/i.test($(el).text())).first();
+    const heading = $('h3').filter((_, el) => /CARS (AND CLASSES|COMPETING)/i.test($(el).text())).first();
     if (heading.length === 0) return [];
 
     const cars = [];
